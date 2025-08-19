@@ -4,66 +4,64 @@
 #include <string.h>
 #include "data.h"
 
-struct VicAdd {
-    char PFI[MAX_FIELD_LEN];
-    char EZI_ADD[MAX_FIELD_LEN];
-    char SRC_VERIF[MAX_FIELD_LEN];
-    char PROPSTATUS[MAX_FIELD_LEN];
-    char GCODEFEAT[MAX_FIELD_LEN];
-    char LOC_DESC[MAX_FIELD_LEN];
-    char BLGUNTTYP[MAX_FIELD_LEN];
-    char HSAUNITED[MAX_FIELD_LEN];
-    char BUNIT_PRE1[MAX_FIELD_LEN];
-    char BUNIT_ID1[MAX_FIELD_LEN];
-    char BUNIT_SUF1[MAX_FIELD_LEN];
-    char BUNIT_PRE2[MAX_FIELD_LEN];
-    char BUNIT_ID2[MAX_FIELD_LEN];
-    char BUNIT_SUF2[MAX_FIELD_LEN];
-    char FLOOR_TYPE[MAX_FIELD_LEN];
-    char FLOOR_NO_1[MAX_FIELD_LEN];
-    char FLOOR_NO_2[MAX_FIELD_LEN];
-    char BUILDING[MAX_FIELD_LEN];
-    char COMPLEX[MAX_FIELD_LEN];
-    char HSE_PREF1[MAX_FIELD_LEN];
-    char HSE_NUM1[MAX_FIELD_LEN];
-    char HSE_SUF1[MAX_FIELD_LEN];
-    char HSE_PREF2[MAX_FIELD_LEN];
-    char HSE_NUM2[MAX_FIELD_LEN];
-    char HSE_SUF2[MAX_FIELD_LEN];
-    char DISP_NUM1[MAX_FIELD_LEN];
-    char ROAD_NAME[MAX_FIELD_LEN];
-    char ROAD_TYPE[MAX_FIELD_LEN];
-    char RD_SUF[MAX_FIELD_LEN];
-    char LOCALITY[MAX_FIELD_LEN];
-    char STATE[MAX_FIELD_LEN];
-    char POSTCODE[MAX_FIELD_LEN];
-    char ACCESSTYPE[MAX_FIELD_LEN];
+struct address {
+    char *PFI;
+    char *EZI_ADD;
+    char *SRC_VERIF;
+    char *PROPSTATUS;
+    char *GCODEFEAT;
+    char *LOC_DESC;
+    char *BLGUNTTYP;
+    char *HSAUNITID;
+    char *BUNIT_PRE1;
+    char *BUNIT_ID1;
+    char *BUNIT_SUF1;
+    char *BUNIT_PRE2;
+    char *BUNIT_ID2;
+    char *BUNIT_SUF2;
+    char *FLOOR_TYPE;
+    char *FLOOR_NO_1;
+    char *FLOOR_NO_2;
+    char *BUILDING;
+    char *COMPLEX;
+    char *HSE_PREF1;
+    char *HSE_NUM1;
+    char *HSE_SUF1;
+    char *HSE_PREF2;
+    char *HSE_NUM2;
+    char *HSE_SUF2;
+    char *DISP_NUM1;
+    char *ROAD_NAME;
+    char *ROAD_TYPE;
+    char *RD_SUF;
+    char *LOCALITY;
+    char *STATE;
+    char *POSTCODE;
+    char *ACCESSTYPE;
     long double x;
     long double y;
 };
 
-void VicAddSkipHeader(FILE *f) {
+void addressSkipHeader(FILE *f) {
     while (fgetc(f) != '\n');
 }
 
-VicAdd_t *read_VicAdd(FILE *f) {
-    VicAdd_t *v = malloc(sizeof(VicAdd_t));
+address_t *address_read() {
+
+}
+
+address_t *address_create() {
+
+}
+
+char *create_string(char *str) {
+    if (!str) return NULL;
     
-    if(fscanf(f, "%127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], "
-            "%127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,],"
-            "%127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,], %127[^,],"
-            "%127[^,], %127[^,], %127[^,], %127[^,], %lf, %lf",
-            v->PFI, v->EZI_ADD, v->SRC_VERIF, v->PROPSTATUS, v->GCODEFEAT, v->LOC_DESC, v->BLGUNTTYP,
-            v->HSAUNITED, v->BUNIT_PRE1, v->BUNIT_ID1, v->BUNIT_SUF1, v->BUNIT_PRE2, v->BUNIT_ID2, v->BUNIT_SUF2,
-            v->FLOOR_TYPE, v->FLOOR_NO_1, v->FLOOR_NO_2, v->BUILDING, v->COMPLEX, v->HSE_PREF1, v->HSE_NUM1,
-            v->HSE_SUF1, v->HSE_PREF2, v->HSE_NUM2, v->HSE_SUF2, v->DISP_NUM1, v->ROAD_NAME, v->ROAD_TYPE,
-            v->RD_SUF, v->LOCALITY, v->STATE, v->POSTCODE, v->ACCESSTYPE, &v->x, &v->y) == 35) {
-
-        return v;
-
-    } else {
-        free(v);
-        return NULL;
-    }
+    int len = strlen(str);
+    char *new_str = malloc(len + 1);
+    assert(new_str);
+    
+    strcpy(new_str, str);
+    return new_str;
 }
 

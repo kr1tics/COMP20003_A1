@@ -4,14 +4,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+#include <ctype.h>
+#include "data.h"
+#include "list.h"
 
-
-#define 
-
-
-
+ 
 
 
 int main(int argc, char *argv[]) {
+
+
+    return 0;
     
 }

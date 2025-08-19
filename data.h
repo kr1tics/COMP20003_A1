@@ -2,15 +2,22 @@
 #define _DATA_H
 #include <stdio.h>
 
-#define MAX_FIELD_LEN 127
-#define MAX_LINE_LEN 511
+#define MAX_FIELD_LEN 128
+#define MAX_LINE_LEN 512
 
-typedef struct VicAdd VicAdd_t;
+typedef struct address address_t;
 
 // function definitions//
 
-void VicAddSkipHeader(FILE *f);
+void addressSkipHeader(FILE *f);
+address_t *addressRead(char *line);
+address_t *address_create();
+void address_free(address_t *addr);
+void address_print(address_t *addr);
+char *address_getkey(address_t *addr);
+int address_comparekey(address_t *addr, char *key, search_stats_t *stats);
+char *create_string(char *str);
 
-VicAdd_t *read_VicAdd(FILE *f);
+#endif
 
 
