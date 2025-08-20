@@ -5,7 +5,6 @@
 #include "data.h"
 
 
-typedef struct node node_t;
 struct node {
 	void *data;              // points to the data element of the node
 	node_t *next;            // points to the next node in the list
@@ -17,11 +16,11 @@ struct list {
 	size_t n;               // number of element in the list
 };
 
-typedef struct search_result {
+struct search_result {
     address_t **matches;
     int num_matches;
     search_stats_t stats;
-} search_result_t;
+};
 
 list_t *listCreate() {
 	list_t *list = malloc(sizeof(*list));
@@ -29,6 +28,20 @@ list_t *listCreate() {
 	list->head = list->tail = NULL;
 	list->n = 0;
 	return list;
+}
+
+void listFree(list_t *list) {
+    assert(list);
+
+    node_t *current = list->head;
+    while(current) {
+        node_t *next = current->next;
+        address_free(current->data);
+        free(current);
+        current = next;
+    }
+
+    free(list);
 }
 
 int list_insert(list_t *list, address_t *data) {
@@ -48,4 +61,15 @@ int list_insert(list_t *list, address_t *data) {
 		(list->n)++;
     }
     
+}
+
+search_result_t *list_searchKey(list_t *list, char *key) {
+    search_result_t *result = malloc(sizeof(search_result_t));
+    assert(result);
+
+    result->matches = NULL;
+    result->num_matches = 0;
+    result->stats.bit_compare = 0;
+    result->stats.string_compare = 0;
+    result->stats.node_compare = 0;
 }
